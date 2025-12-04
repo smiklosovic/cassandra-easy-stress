@@ -38,6 +38,7 @@ import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
 import io.modelcontextprotocol.kotlin.sdk.server.mcp
 import kotlinx.serialization.json.Json
 import org.apache.cassandra.easystress.server.StressTestManager
+import org.apache.cassandra.easystress.server.tools.CQLTool
 import org.apache.cassandra.easystress.server.tools.FieldsTool
 import org.apache.cassandra.easystress.server.tools.ListWorkloadsTool
 import org.apache.cassandra.easystress.server.tools.WorkloadInfoTool
@@ -131,6 +132,7 @@ class Server : IStressCommand {
 
     private val tools =
         listOf(
+            CQLTool,
             ListWorkloadsTool,
             WorkloadInfoTool,
             FieldsTool,
