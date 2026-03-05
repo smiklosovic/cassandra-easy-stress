@@ -84,6 +84,9 @@ class Server : IStressCommand {
     @Parameter(names = ["-p", "--port"], description = "Port to listen on")
     var port: Int = 9000
 
+    @Parameter(names = ["--host"], description = "Host to listen on")
+    var host: String = "0.0.0.0"
+
     private val log = logger()
     private var activeThread: Thread? = null
     private var stressTestManager = StressTestManager()
@@ -96,8 +99,8 @@ class Server : IStressCommand {
      * running until interrupted (e.g., via Ctrl+C or stop() call).
      */
     override fun execute() {
-        log.info { "Starting MCP server on port $port" }
-        println("Starting MCP server on port $port")
+        log.info { "Starting MCP server on host $host and port $port" }
+        println("Starting MCP server on host $host and port $port")
 
         // Run the server in a separate thread to isolate coroutines
         activeThread =
@@ -178,7 +181,7 @@ class Server : IStressCommand {
             tools,
         )
 
-        return embeddedServer(CIO, port = port) {
+        return embeddedServer(CIO, port = port, host = host) {
             install(ContentNegotiation) {
                 json(
                     Json {
